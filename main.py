@@ -1,5 +1,6 @@
 import discord,os
 from discord import app_commands, AllowedMentions
+from discord.ext import commands
 from dotenv import load_dotenv
 from typing import Final
 from datetime import datetime
@@ -53,10 +54,34 @@ async def coinflip(interaction:discord.Interaction, choice: app_commands.Choice[
     else:
         await interaction.response.send_message(f"you guessed {choice.value}, the coin flips and lands on {coin_result}, loser.")
 
+@tree.command(name="8ball", description="ask the all magical 8ball for it's wisdom in your question")
+async def ochoBall(interaction:discord.Interaction, message:str):
+    random_color = random.randint(0, 0xFFFFFF)
+    responses = ["Yes", "Yep", "Yup", "Absolutely", "Of course", "Sure thing", "No", "Nope", "Nah", "Never", "Not really", "Absolutely not", "lowkirkenuienly", "real", "idc", "sybau yn", "bro that question is so dumb im not giving you a proper answer 😭", "🙏🙏🙏", "💀💀💀", "..."]
+    embed = discord.Embed(
+        title=f"🎱 {message}",
+        description=f"{random.choice(responses)}",
+        color=random_color
+    )
+    await interaction.response.send_message(embed=embed)
+
 @tree.command(name="dadjoke", description="pretty self explanatory")
 async def dadjoke(interaction:discord.Interaction):
     dadjoke = Dadjoke()
     await interaction.response.send_message(f"{dadjoke.joke}")
+
+@tree.command(name="avatar", description="send an image of your avatar")
+async def avatar(interaction:discord.Interaction, member:discord.Member = None):
+    member = member or interaction.user
+    random_color = random.randint(0, 0xFFFFFF)
+    embed = discord.Embed(
+        title= f"{member.name}'s avatar",
+        color = random_color,
+    )
+    embed.set_image(url=member.avatar.with_size(1024).url if member.avatar else member.default_avatar.url)
+    embed.set_footer(text=f"Requested by {interaction.user}", icon_url=interaction.user.avatar.url)
+    await interaction.response.send_message(embed=embed)
+
 
 # Utility commands
 @tree.command(name="ping", description="check bot latency")
@@ -71,11 +96,19 @@ async def uptime(interaction: discord.Interaction):
 
 @tree.command(name="help", description="check bot commands")
 async def help(interaction:discord.Interaction):
-    await interaction.response.send_message("""
-    These are the commands so far
-    Fun commands include: dadjoke, coinflip.
-    Utility commands include: ping, uptime, help.
-    """)
+    embed = discord.Embed(
+        title="These are the commands in this bot so far",
+        description="""
+        -Fun commands: dadjoke, coinflip, 8ball
+
+        -User commands: avatar
+        
+        -Utility commands: ping, uptime, help
+        """,
+        color=0x21FF00
+        )
+    embed.set_footer(text="more to come soon!",icon_url=client.user.avatar.url)
+    await interaction.response.send_message(embed=embed, ephemeral=True)
 
 #App running
 client.run(Token)
