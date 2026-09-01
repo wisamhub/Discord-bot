@@ -1,4 +1,4 @@
-# This readme will be only holding the versions of public libraries that i installed for this bot further details will be added once im done with this project
+This readme will be only holding the versions of public libraries that i installed for this bot further details will be added once im done with this project
 
 - discord.py v2.6.4
 - python-dotenv v1.2.1
